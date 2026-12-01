@@ -1,0 +1,190 @@
+/* Shared subpage styles — FROZEN after foundation merge.
+   Branch-specific styles go in your own css/{page}.css file. */
+
+/* Page hero */
+.page-hero {
+  text-align: center;
+  padding: 5rem 0 3.5rem;
+  background:
+    radial-gradient(760px 420px at 85% -10%, var(--accent-tint), transparent 70%),
+    radial-gradient(640px 360px at 10% 110%, var(--accent-soft), transparent 70%);
+}
+
+.page-hero h1 {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+}
+
+.page-hero-sub {
+  max-width: 56ch;
+  margin: 1rem auto 0;
+  font-size: 1.1rem;
+}
+
+/* Long-form text (legal, blog posts, about) */
+.prose {
+  max-width: 70ch;
+  margin-inline: auto;
+}
+
+.prose h2 {
+  font-size: 1.5rem;
+  margin: 2.5rem 0 0.75rem;
+}
+
+.prose h3 {
+  margin: 1.75rem 0 0.5rem;
+}
+
+.prose p {
+  margin-bottom: 1rem;
+}
+
+.prose ul,
+.prose ol {
+  list-style: disc;
+  padding-left: 1.5rem;
+  margin-bottom: 1rem;
+  color: var(--text-muted);
+}
+
+.prose ol {
+  list-style: decimal;
+}
+
+.prose li {
+  margin-bottom: 0.4rem;
+}
+
+.prose a {
+  color: var(--accent-dark);
+  text-decoration: underline;
+}
+
+.prose strong {
+  color: var(--dark);
+}
+
+.prose-meta {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 2rem;
+}
+
+/* Forms */
+.form-grid {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 560px;
+  margin-inline: auto;
+}
+
+.form-grid label {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.form-grid input,
+.form-grid select,
+.form-grid textarea {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--dark);
+}
+
+.form-grid input:focus,
+.form-grid select:focus,
+.form-grid textarea:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.form-note {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* Comparison table (alternatives pages) */
+.compare {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.compare th,
+.compare td {
+  text-align: left;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.compare th {
+  font-family: var(--font-display);
+  font-size: 1rem;
+}
+
+.compare th:last-child,
+.compare td:last-child {
+  background: var(--accent-soft);
+}
+
+/* Card list pages (blog index, work index) */
+.post-card {
+  display: block;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  transition: border-color 0.15s ease;
+}
+
+.post-card:hover {
+  border-color: var(--accent);
+}
+
+.post-card h3 {
+  margin-bottom: 0.4rem;
+}
+
+.post-card p {
+  font-size: 0.95rem;
+}
+
+.post-meta {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.6rem;
+  display: block;
+}
+
+/* Bottom CTA band on subpages */
+.page-cta {
+  text-align: center;
+  background: var(--bg-alt);
+  border-top: 1px solid var(--line);
+}
+
+.page-cta p {
+  max-width: 48ch;
+  margin: 0.5rem auto 1.75rem;
+}
+
+/* Generic content section spacing */
+.page-section {
+  padding: 3.5rem 0;
+}
+
+.page-section h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+}
