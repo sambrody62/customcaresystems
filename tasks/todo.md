@@ -6,7 +6,7 @@ Started 2026-12-01. Branch `feat/first-site`. Local only until Chris sends the G
 - Look and layout from webuildinweeks.com (origin/main): Inter font, blue palette, nav, footer,
   page hero, cards, steps, FAQ, CTA band. No CRM, booking, dialer, blog, calculators, mascot or WBIW words.
 - Plain static HTML/CSS/JS, no build step, publish root = repo root.
-- Pages: Home, How it works, Pricing, Contact. Every "Try the demo" goes to the live demo at
+- Pages: Home, Pricing, Contact (How it works page removed 2026-12-01 at Sam's request; footer Pricing → /index.html#pricing). Every "Try the demo" goes to the live demo at
   https://groundworksdev.com/hub/demo (Sam's second message, 2026-12-01). The brief below was
   first read as "build a demo here"; that build was dropped once the live demo turned up.
 - Copy source: Sam's "Custom Care Systems: how it works" summary (2026-12-01).

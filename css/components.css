@@ -191,9 +191,3 @@
   .split { grid-template-columns: 1fr; gap: 2rem; }
   .section { padding: 3.5rem 0; }
 }
-
-/* Read status pills: How it works page and the demo's Reports screen */
-.pill { display: inline-block; padding: 0.2rem 0.65rem; border-radius: 999px; font-size: 0.8rem; font-weight: 700; white-space: nowrap; }
-.pill-done { background: #e6f6ec; color: #17663a; }
-.pill-part { background: #fff4d6; color: #8a5a00; }
-.pill-none { background: #fdecec; color: #b42318; }

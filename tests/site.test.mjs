@@ -6,7 +6,7 @@ import { join, dirname } from 'node:path';
 import { ROOT, sourceFiles, sitePages, read, block } from './helpers.mjs';
 
 const MAX_LINES = 300;
-const PAGES = ['index.html', 'how-it-works.html', 'pricing.html', 'contact.html'];
+const PAGES = ['index.html', 'pricing.html', 'contact.html'];
 const DEMO = 'https://groundworksdev.com/hub/demo';
 // Words and assets that belong to the WeBuildInWeeks template, not this site.
 const LEFTOVERS = ['WeBuildInWeeks', 'We build in', 'webuildinweeks', '934', 'mascot',
@@ -28,7 +28,7 @@ test('every planned page exists', () => {
 });
 
 test('template nav links every page and the live demo', () => {
-  for (const href of ['/how-it-works.html', '/pricing.html', '/contact.html', DEMO]) {
+  for (const href of ['/pricing.html', '/contact.html', DEMO]) {
     assert.ok(NAV.includes(`href="${href}"`), `nav missing ${href}`);
   }
   assert.ok(NAV.includes('Custom Care'), 'nav missing the logo text');
@@ -83,4 +83,16 @@ test('homepage has a pricing section with systems starting at $7,500, matching t
   assert.ok(pricing.includes('$7,500'), 'homepage pricing missing $7,500');
   assert.ok(read('pricing.html').includes('$7,500'), 'pricing page missing $7,500');
   assert.ok(!read('pricing.html').includes('Priced by facility size'), 'pricing page still has no price');
+});
+
+test('the How it works page is gone and nothing links to it', () => {
+  assert.ok(!existsSync(join(ROOT, 'how-it-works.html')), 'how-it-works.html still exists');
+  for (const file of [...sourceFiles(), 'page-template.html'].filter((f) => !f.startsWith('tests/'))) {
+    assert.ok(!read(file).includes('how-it-works'), `${file} still references how-it-works`);
+  }
+});
+
+test('footer Pricing link goes to the pricing section on the homepage', () => {
+  assert.ok(FOOTER.includes('<a href="/index.html#pricing">Pricing</a>'), 'footer Pricing link wrong');
+  assert.ok(!FOOTER.includes('href="/pricing.html"'), 'footer still links the pricing page');
 });
