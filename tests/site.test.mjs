@@ -76,3 +76,11 @@ test('every page has a unique title naming Custom Care Systems', () => {
   for (const t of titles) assert.ok(t?.includes('Custom Care Systems'), `bad title: ${t}`);
   assert.equal(new Set(titles).size, titles.length, 'duplicate page titles');
 });
+
+test('homepage has a pricing section with systems starting at $7,500, matching the pricing page', () => {
+  const pricing = block(read('index.html'), '<section class="section home-price" id="pricing">', '</section>');
+  assert.ok(pricing, 'homepage pricing section missing');
+  assert.ok(pricing.includes('$7,500'), 'homepage pricing missing $7,500');
+  assert.ok(read('pricing.html').includes('$7,500'), 'pricing page missing $7,500');
+  assert.ok(!read('pricing.html').includes('Priced by facility size'), 'pricing page still has no price');
+});

@@ -1,8 +1,19 @@
 /* Homepage only. */
+.home {
+  --accent: #233d58;
+  --accent-dark: #172c42;
+  --accent-bright: #395770;
+  --accent-tint: #e2e8ec;
+  --accent-soft: #f0f3f5;
+  --accent-on-dark: #c1cfd9;
+  --accent-on-dark-hover: #edf2f5;
+}
+.home .btn-primary { box-shadow: 0 6px 16px -10px #233d5880; }
 .home .container { width: 100%; max-width: 1280px; padding-inline: 32px; }
 .home .section { padding-block: 84px; }
 .home h1 { font-size: clamp(2.6rem, 4.2vw, 3.75rem); }
-.home h1 span { color: var(--accent); }
+.home h1 { color: #16263a; }
+.home h1 span { color: #24625e; }
 .home h2 { font-size: clamp(1.8rem, 3.2vw, 2.5rem); margin-bottom: 0; }
 .home h3 { font-size: 1.1rem; margin-bottom: 0; }
 .home :is(p, figure) { margin: 0; }
@@ -98,3 +109,53 @@
   .tablet { padding: 12px; border-radius: 22px; }
   .tablet-screen { padding: 18px; }
 }
+
+.home-hero { background: #fbfaf6; }
+.home h1 { max-width: none; letter-spacing: -.055em; line-height: 1.03; }
+.home h1 span { display: block; }
+.home .hero-eyebrow { border: 0; padding: 0; margin-bottom: 20px; }
+.home .hero-lead { margin-top: 20px; }
+.home .hero-call { margin-top: 12px; }
+.station img { display: block; width: 100%; height: auto; border-radius: 20px; }
+.sample { position: relative; margin: -34px 20px 0; padding: 22px; background: white; border: 1px solid #deded7; border-radius: 14px; box-shadow: 0 8px 26px #27241c10; }
+.sample-label { font-size: .73rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: #456853; }
+.sample p { margin: 8px 0; color: var(--dark); }
+.sample summary { color: var(--accent); font-weight: 700; cursor: pointer; padding-block: 9px; }
+.sample details p { padding: 12px; background: #eef5ef; border-radius: 8px; }
+.home #built { background: #f2eee4; }
+.handoff-gaps { padding-left: 1.2em; }
+.handoff-gaps li { margin-bottom: 12px; }
+@media(max-width:640px) {
+  .sample { margin: -16px 8px 0; padding: 16px; }
+  .home h1 { font-size: clamp(2.15rem, 8.7vw, 3rem); }
+}
+
+.workflow-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; margin-top:36px; }
+.workflow-card { overflow:hidden; background:#fbfaf6; border:1px solid #deded7; border-radius:16px; }
+.workflow-card img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; object-position:center 35%; }
+.workflow-card div { padding:22px; }
+.workflow-card p { margin-top:10px; }
+@media(max-width:800px) { .workflow-grid { grid-template-columns:1fr; } }
+
+/* Reading typography for the homepage narrative. */
+.home :is(.hero-lead, .lead, .fit-aside, .handoff-gaps, .step-row p, .workflow-card p, .faq details p, .quote blockquote) {
+  font-family: Charter, "Bitstream Charter", Georgia, serif;
+  font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  font-weight: 400;
+  line-height: 1.58;
+  color: #344541;
+}
+.home .hero-lead, .home .quote blockquote {
+  font-size: clamp(1.25rem, 1.08rem + 0.65vw, 1.55rem);
+  line-height: 1.45;
+}
+.home .hero-lead { max-width: 45ch; }
+.home .faq details p, .home .lead { max-width: 62ch; }
+.home .workflow-card p { margin-top: 0.65em; }
+
+/* Pricing */
+.price-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); gap: 56px; align-items: center; }
+.price-box { padding: 32px; background: #fbfaf6; border: 1px solid #deded7; border-radius: 16px; }
+.home .price-from { font-size: .8rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: #456853; }
+.home .price-amount { margin: 4px 0 20px; font-size: clamp(2.6rem, 5vw, 3.5rem); font-weight: 800; letter-spacing: -.04em; line-height: 1; color: #16263a; }
+@media (max-width: 800px) { .price-grid { grid-template-columns: 1fr; gap: 32px; } .price-box { padding: 24px; } }
