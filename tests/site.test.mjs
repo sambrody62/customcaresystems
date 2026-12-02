@@ -28,7 +28,7 @@ test('every planned page exists', () => {
 });
 
 test('template nav links every page and the live demo', () => {
-  for (const href of ['/pricing.html', '/contact.html', DEMO]) {
+  for (const href of ['pricing.html', 'contact.html', DEMO]) {
     assert.ok(NAV.includes(`href="${href}"`), `nav missing ${href}`);
   }
   assert.ok(NAV.includes('Custom Care'), 'nav missing the logo text');
@@ -39,8 +39,8 @@ test('every page uses the template nav, footer, favicon and stylesheets', () => 
     const html = read(page);
     assert.ok(html.includes(NAV), `${page}: nav differs from page-template.html`);
     assert.ok(html.includes(FOOTER), `${page}: footer differs from page-template.html`);
-    assert.ok(html.includes('href="/css/base.css"'), `${page}: missing base.css`);
-    assert.ok(html.includes('rel="icon" href="/img/favicon.svg"'), `${page}: missing favicon`);
+    assert.ok(html.includes('href="css/base.css"'), `${page}: missing base.css`);
+    assert.ok(html.includes('rel="icon" href="img/favicon.svg"'), `${page}: missing favicon`);
   }
 });
 
@@ -93,6 +93,13 @@ test('the How it works page is gone and nothing links to it', () => {
 });
 
 test('footer Pricing link goes to the pricing section on the homepage', () => {
-  assert.ok(FOOTER.includes('<a href="/index.html#pricing">Pricing</a>'), 'footer Pricing link wrong');
-  assert.ok(!FOOTER.includes('href="/pricing.html"'), 'footer still links the pricing page');
+  assert.ok(FOOTER.includes('<a href="index.html#pricing">Pricing</a>'), 'footer Pricing link wrong');
+  assert.ok(!FOOTER.includes('href="pricing.html"'), 'footer still links the pricing page');
+});
+
+test('local links are relative so the site works from a sub-folder (GitHub Pages)', () => {
+  for (const page of [...sitePages(), 'page-template.html']) {
+    const rooted = [...read(page).matchAll(/(?:href|src)="(\/[^/][^"]*)"/g)].map((m) => m[1]);
+    assert.deepEqual(rooted, [], `${page}: root-absolute links`);
+  }
 });
